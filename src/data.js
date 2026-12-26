@@ -7,7 +7,7 @@ const SEGS = [
   { k:'pv',    t:'Pulmonary veins',  },
   { k:'atr',   t:'Atrium',           },
   { k:'ven',   t:'Ventricles',       },
-  { k:'av',    t:'AV relation',      opt:['AV concordance','AV discordance','DILV','uAVCD','Balanced AVCD'] },
+  { k:'av',    t:'AV relation',      opt:['AV concordance','AV discordance','DILV','Unbalanced AVCD','Balanced AVCD'] },
   { k:'va',    t:'VA relation',      opt:['VA concordance','VA discordance','DORV'] },
   { k:'pa',    t:'Pulmonary artery', },
   { k:'ao',    t:'Aorta',            },
