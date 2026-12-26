@@ -1,0 +1,17 @@
+{
+  "id": "./iHeartQuest.html",
+  "name": "iHeartQuest",
+  "short_name": "iHeartQuest",
+  "description": "Build congenital hearts from paper pieces, segment by segment.",
+  "lang": "en",
+  "start_url": "./iHeartQuest.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d8bb8d",
+  "theme_color": "#d8bb8d",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
