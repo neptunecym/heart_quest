@@ -435,6 +435,7 @@ $('saveGo').onclick = async () => {
     try { await dl.save({ filename, data: blob }); say('Saved'); } catch { say('Not saved. Try again, or press and hold the picture above to save it.'); }
   } else { const a = el('a'); a.href = $('savePic').src; a.download = filename; document.body.append(a); a.click(); a.remove(); say('Sent to your downloads folder'); }
 };
+$('about').onclick = () => { $('aboutDlg').showModal(); $('aboutDlg').scrollTop = 0; };
 for (const b of document.querySelectorAll('[data-close]')) b.onclick = () => b.closest('dialog').close();
 
 /* ---------- หน้าแรก + รายการโจทย์ ---------- */

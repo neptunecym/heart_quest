@@ -24,11 +24,12 @@
   <div class="hero">
     <div class="intro">
       <h1 class="logo"><span class="i" aria-hidden="true">i</span><img id="logo" alt="iHeartQuest: Build &amp; Diagnose!"></h1>
-      <p class="lead">Build complex congenital hearts piece by piece, using segmental analysis.</p>
+      <p class="lead">Easy segmental approach for Congenital Heart Disease for all!</p>
       <div class="modes">
         <a class="slip blue" href="#create"><b>Create my own heart</b><span>Start with an empty tray, pick your pieces and note each segment.</span></a>
         <a class="slip yellow" href="#quest"><b>Do the Quest</b><span>Read the case segment by segment, build it, then check your answer.</span></a>
       </div>
+      <button class="btn" id="about">About Me</button>
     </div>
     <canvas id="heroArt" role="img" aria-label="An assembled paper heart"></canvas>
   </div>
@@ -75,6 +76,16 @@
   <div class="row"><button class="btn" data-close>Close</button><a class="btn red" id="next">Next quest</a></div></dialog>
 <dialog id="clearDlg"><h2>Clear the tray?</h2><p>This removes every piece from the tray. You can bring them back with Undo.</p>
   <div class="row"><button class="btn" data-close>Cancel</button><button class="btn red" id="clearGo">Clear tray</button></div></dialog>
+<dialog id="aboutDlg" aria-labelledby="aboutT"><div class="about">
+  <h2 id="aboutT" tabindex="-1" autofocus>About Me</h2>
+  <p>I'm a pediatric interventional cardiologist with a passion for graphic design and creative medical education. Since 2018, I have been the creator behind <b>Ped in a Page</b>, combining medical knowledge with visual storytelling to make learning more accessible and enjoyable.</p>
+  <p>I created <b>iHeartQuest</b> as an interactive learning platform to explore congenital heart disease through clinical simulations. It is for medical students, general practitioners, pediatricians, cardiothoracic surgeons, sonographers, and all medical personnel involved in the care of children with complex heart disease.</p>
+  <p>My goal is simple: to make learning about little hearts more engaging, enjoyable, and less intimidating — because cardiology doesn't have to be complicated.</p>
+  <h3>Let's Connect</h3>
+  <p>Have feedback, suggestions, or ideas for collaboration? I'd love to hear from you!</p>
+  <p class="contact"><span><b>Facebook:</b> Ped in a Page</span><span><b>Email:</b> <a href="mailto:chayamon.suw@gmail.com">chayamon.suw@gmail.com</a></span></p>
+  <div class="row"><button class="btn" data-close>Close</button></div>
+</div></dialog>
 
 <script>/*ASSETS*/</script>
 <script>/*DATA*/</script>
