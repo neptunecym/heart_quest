@@ -58,7 +58,7 @@
     <div class="stage" id="stage"><div class="sheet" id="sheet"><canvas id="cv" tabindex="0" aria-label="Heart building tray. Arrow keys move the selected piece, Delete removes it"></canvas><p id="empty">Tap a piece in the library, or drag it onto this tray</p></div></div>
     <aside class="lib" id="lib" aria-label="Piece library"></aside>
     <section class="notes" id="notes">
-      <div class="nhead"><h2 id="notesTitle"></h2><span id="score" role="status"></span><span class="sp"></span><span id="qbtns"><button class="btn" id="answer">Show answer</button><button class="btn red" id="check">Check</button></span><button class="btn" id="fold" aria-expanded="true">Hide</button></div>
+      <div class="nhead"><h2 id="notesTitle"></h2><span id="score" role="status"></span><span class="sp"></span><span id="qbtns"><button class="btn" id="answer">Show answer</button><button class="btn red" id="check">Check</button></span><button class="btn" id="clearNotes" aria-label="Clear segment details">Clear</button><button class="btn" id="fold" aria-expanded="true">Hide</button></div>
       <div id="fields"></div>
     </section>
   </div>
@@ -83,6 +83,8 @@
   <div class="row"><button class="btn" data-close>Close</button><a class="btn red" id="next">Next quest</a></div></dialog>
 <dialog id="clearDlg"><h2>Clear the tray?</h2><p>This removes every piece from the tray. You can bring them back with Undo.</p>
   <div class="row"><button class="btn" data-close>Cancel</button><button class="btn red" id="clearGo">Clear tray</button></div></dialog>
+<dialog id="clearNotesDlg"><h2>Clear all details?</h2><p>This empties every segment box and the diagnosis. The pieces on the tray stay. This can't be undone.</p>
+  <div class="row"><button class="btn" data-close>Cancel</button><button class="btn red" id="clearNotesGo">Clear details</button></div></dialog>
 <dialog id="aboutDlg" aria-labelledby="aboutT"><div class="about">
   <h2 id="aboutT" tabindex="-1" autofocus>About Me</h2>
   <p>I'm a pediatric interventional cardiologist with a passion for graphic design and creative medical education. Since 2018, I have been the creator behind <b>Ped in a Page</b>, combining medical knowledge with visual storytelling to make learning more accessible and enjoyable.</p>

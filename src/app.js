@@ -366,7 +366,7 @@ function buildFields() {
   const f = $('fields'); f.textContent = '';
   const field = (k, t, opt) => {
     const l = el('label', k === 'dx' ? 'dx' : ''), i = el('input'); i.id = 'n-' + k; i.value = notes[k] || ''; i.autocomplete = 'off';
-    i.oninput = () => { notes[k] = i.value; persist(); }; l.append(el('b', '', t), i);
+    i.oninput = () => { notes[k] = i.value; persist(); notesBtn(); }; l.append(el('b', '', t), i);
     if (opt) { const d = el('datalist'); d.id = 'dl-' + k; opt.forEach(o => { const q = el('option'); q.value = o; d.append(q); }); i.setAttribute('list', d.id); l.append(d); }
     f.append(l);
   };
@@ -375,7 +375,11 @@ function buildFields() {
     for (const s of SEGS) { const d = el('div', 'seg'); d.id = 'seg-' + s.k; d.append(el('b', '', s.t)); if (s.k === 'pos') d.append(el('small', '', 'Point the apex to the correct angle')); d.append(el('span', '', CASES[mode - 1].s[s.k])); f.append(d); }
     field('dx', 'Your diagnosis');
   }
+  notesBtn();
 }
+const notesBtn = () => { $('clearNotes').hidden = mode !== 'create'; $('clearNotes').disabled = !Object.values(notes).some(Boolean); };
+$('clearNotes').onclick = () => $('clearNotesDlg').showModal();
+$('clearNotesGo').onclick = () => { notes = {}; persist(); $('clearNotesDlg').close(); buildFields(); };
 const foldLabel = () => { const o = !$('notes').classList.contains('folded'); $('fold').textContent = o ? 'Hide' : 'Show'; $('fold').setAttribute('aria-expanded', o); };
 $('fold').onclick = () => { $('notes').classList.toggle('folded'); foldLabel(); };
 

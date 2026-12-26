@@ -110,7 +110,8 @@ body{display:flex;flex-direction:column}
 #qbtns{display:flex;gap:10px}
 #score{font-weight:700;color:var(--red)}
 #fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:4px 16px;margin-top:4px}
-.folded #fields{display:none}
+.folded #fields,.folded #clearNotes{display:none}
+.nhead .btn:disabled{opacity:.5;box-shadow:none;cursor:default}
 #fields label,.seg{display:block;font-size:14px;line-height:1.35}
 #fields label b,.seg b{color:var(--navy);font-size:14px}
 #fields input{display:block;width:100%;height:34px;font-size:16px;border:0;border-bottom:2px solid #a9c6d8;background:none;padding:0 2px;border-radius:0}
