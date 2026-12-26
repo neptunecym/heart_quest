@@ -5,7 +5,7 @@ const RAD = Math.PI / 180;
 const LIB = SEGS.filter(s => Object.values(PIECES).some(p => p.g === s.k));   // segment ที่มีชิ้นส่วนในคลัง
 /* ลำดับและชื่อโจทย์: เลขเริ่มที่ 1 ใหม่ในแต่ละระดับ */
 const levelOf = c => c.lv || 'Advanced';
-const QUESTS = LEVELS.flatMap(lv => CASES.map((c, i) => ({ c, id: i + 1 })).filter(q => levelOf(q.c) === lv).map((q, n) => ({ id: q.id, lv, n: n + 1 })));
+const QUESTS = LEVELS.flatMap(lv => CASES.map((c, i) => ({ c, id: i + 1 })).filter(q => !q.c.off && levelOf(q.c) === lv).sort((a, b) => (a.c.ord || a.id) - (b.c.ord || b.id)).map((q, n) => ({ id: q.id, lv, n: n + 1 })));
 const questName = id => { const q = QUESTS.find(q => q.id === id); return `${q.lv} Quest ${q.n}`; };
 const scored = c => SEGS.filter(s => !(c.free || []).includes(s.k));
 const store = {
@@ -489,10 +489,10 @@ function buildQuests() {
     return [el('h2', '', lv), w];
   }));
 }
-$('random').onclick = () => { const done = store.get('done2') || [], all = CASES.map((_, i) => i + 1), left = all.filter(i => !done.includes(i)), p = left.length ? left : all; location.hash = 'quest-' + p[Math.floor(Math.random() * p.length)]; };
+$('random').onclick = () => { const done = store.get('done2') || [], all = QUESTS.map(q => q.id), left = all.filter(i => !done.includes(i)), p = left.length ? left : all; location.hash = 'quest-' + p[Math.floor(Math.random() * p.length)]; };
 
 function route() {
-  const h = location.hash.slice(1), q = +(/^quest-(\d+)$/.exec(h) || [])[1], work = h === 'create' || (q >= 1 && q <= CASES.length);
+  const h = location.hash.slice(1), q = +(/^quest-(\d+)$/.exec(h) || [])[1], work = h === 'create' || QUESTS.some(x => x.id === q);
   for (const d of document.querySelectorAll('dialog[open]')) d.close();
   $('home').hidden = work || h === 'quest'; $('quests').hidden = h !== 'quest'; $('work').hidden = !work; $('foot').hidden = work;
   if (h === 'quest') buildQuests();

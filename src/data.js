@@ -68,6 +68,7 @@ const HERO = { use:['27','30','44','45','09','11','13','17','46','32','35','38',
    free = segment ที่โจทย์ไม่ได้ระบุ ไม่คิดคะแนน (เฉลยวาดแบบปกติ)
    av = ห้องล่างที่ atrium ต้องอยู่เหนือ, ao/pa = ห้องที่โคนเส้นเลือดต้องออก, rel:'d' = aorta อยู่ขวาของ PA
    show = วาดในเฉลยแต่ไม่บังคับ, still = หลอดเลือดดำที่ไม่ต้องเลื่อนตามตอนหัวใจเอียง
+   ord = ลำดับที่แสดงในระดับนั้น, off = เอาออกจากรายการโจทย์ (คงช่องไว้ให้เลข #quest-n และงานที่บันทึกไว้ของข้ออื่นไม่เลื่อน)
    at = ตำแหน่งเฉพาะเคส (desc. aorta และ PDA ต่อกับ arch ให้เอง ใส่แค่มุมหมุนที่ da) */
 const CASES = [
   { dx:'Congenitally corrected TGA (AV and VA discordance) with small PFO and right aortic arch',
@@ -98,31 +99,40 @@ const CASES = [
     use:['01','04','07','27','31','44','45','10','12','13','19','48','33','36','41','51'], av:DISC, ao:'RV', pa:'RV', rel:'d',
     at:{'27':[1075,215],'36':[738,697,2],'04':[1430,1215],'33':[806,706,0],'48':[918,500]}, da:8,
     s:{situs:'Situs solitus',pos:'Levocardia',sv:'Atrial situs inversus, single left SVC to RA',pv:'Normal',atr:'Atrial situs inversus',ven:'Hypoplastic LV, work out the sides from the AV relation',av:'AV discordance, mitral atresia',va:'DORV, d-relation great arteries',pa:'Severe PS, confluent PA branches',ao:'Right-sided arch, no COA',sh:'Moderate ASD secundum 5 mm, no VSD, small PDA'} },
-  { dx:'Heterotaxy with unbalanced AVCD (RV dominant), DORV, severe PS and supracardiac TAPVR to right SVC',
-    use:['03','27','28','31','53','10','12','24','48','33','36','41'], show:['07'], opt:[...ORGANS,'46','47'], ao:'RV', pa:'RV',
-    still:['27','28'], at:{'53':[1058,232,0,1.15],'27':[690,240],'28':[1078,215],'36':[942,705,1],'33':[765,702,2]}, da:15,
-    s:{situs:'Situs ambiguous',pos:'Levocardia',sv:'Atrial situs inversus, bilateral SVC',pv:'Supracardiac TAPVR without obstruction, to right SVC',atr:'Atrial situs inversus',ven:'RV dominant',av:'Unbalanced AVCD',va:'DORV',pa:'Severe PS, confluent PA branches',ao:'Right-sided arch, no COA',sh:'Large ASD primum, no PDA'} },
+  { dx:'Heterotaxy with unbalanced AVCD (RV dominant), DORV, pulmonary atresia and supracardiac TAPVR to right SVC',
+    use:['03','27','28','31','53','10','12','24','48','34','36','41','51'], show:['07'], opt:[...ORGANS,'46','47'], ao:'RV',
+    still:['27','28'], at:{'53':[1058,232,0,1.15],'27':[690,240],'28':[1078,215],'36':[942,705,1]}, da:15,
+    s:{situs:'Situs ambiguous',pos:'Levocardia',sv:'Atrial situs inversus, bilateral SVC',pv:'Supracardiac TAPVR without obstruction, to right SVC',atr:'Atrial situs inversus',ven:'RV dominant',av:'Unbalanced AVCD',va:'DORV',pa:'Pulmonary atresia, confluent PA branches',ao:'Right-sided arch, no COA',sh:'Large ASD primum, small PDA'} },
   { dx:'Right atrial isomerism with unbalanced AVCD (RV dominant), DORV and infracardiac TAPVR',
     use:['03','27','31','52','09','10','24','32','36','41'], show:['07'], alt:{'52':['53']}, opt:[...ORGANS,'46','47','48','49'], ao:'RV', pa:'RV', rel:'d',
     at:{'27':[668,235],'36':[812,716,2],'32':[915,712,2],'52':[1520,880,0,.88]}, da:10,
     s:{situs:'Situs ambiguous',pos:'Mesocardia',sv:'Single right SVC, IVC drained to left-sided RA',pv:'Infracardiac TAPVR',atr:'Bilateral RA',ven:'RV dominant',av:'Unbalanced AVCD',va:'DORV, d-relation great arteries',pa:'Normal PA',ao:'Right-sided arch, no COA',sh:'No PDA'} },
-  { dx:'Heterotaxy with unbalanced AVCD (RV dominant), pulmonary atresia and supracardiac TAPVR to left SVC',
+  { off:true, dx:'Heterotaxy with unbalanced AVCD (RV dominant), pulmonary atresia and supracardiac TAPVR to left SVC',
     use:['03','27','28','30','53','09','11','24','48','34','36','41','51'], show:['07'], alt:{'53':['52']}, opt:[...ORGANS,'46','47'], ao:'RV',
     still:['28'], at:{'28':[1105,215],'36':[942,705,1],'53':[1412,300]}, da:14,
     s:{situs:'Situs ambiguous',pos:'Levocardia',sv:'Atrial situs solitus, bilateral SVC',pv:'Supracardiac TAPVR to left SVC',atr:'Atrial situs solitus',ven:'RV dominant',av:'Unbalanced AVCD',va:'Aorta from RV',pa:'Pulmonary atresia, confluent PA branches',ao:'Right-sided arch, no COA',sh:'Large ASD primum, small PDA'} },
-  /* ----- Basic 1-3 (ต่อท้าย เพื่อให้เลข #quest-n ของ Advanced เดิมไม่เปลี่ยน) ----- */
-  { lv:'Basic', dx:'PA, VSD, MAPCA, suspected no PDA',
+  /* ----- Basic (ต่อท้าย เพื่อให้เลข #quest-n ของ Advanced เดิมไม่เปลี่ยน) ----- */
+  { lv:'Basic', ord:3, dx:'PA, VSD, MAPCA, suspected no PDA',
     use:['01','04','07','27','30','44','45','09','11','13','17','46','36','43'], av:CONC, ao:'LV',
     at:{'36':[935,708,-8],'46':[900,830]}, da:12,
     s:{situs:'Situs solitus',pos:'Levocardia',sv:'Normal systemic venous return',pv:'Normal PV return',atr:'Atrial situs solitus',ven:WORK,av:'AV concordance',va:'VA concordance',pa:'Pulmonary atresia, PA branches not seen',ao:'Right-sided arch, multiple collaterals at the aortic arch and descending aorta',sh:'Intact atrial septum, large VSD 8 mm (mainly right to left flow), no PDA'} },
-  { lv:'Basic', dx:'Dextrocardia, VSD, severe COAT',
+  { lv:'Basic', ord:4, dx:'Dextrocardia, VSD, severe COAT',
     use:['02','05','08','31','44','45','10','12','14','18','46','32','36','42','50'], show:['27'], opt:['27'], av:CONC, ao:'LV', pa:'RV',
     at:{'27':[1075,215],'36':[858,705,-1],'32':[1040,704,-2],'46':[900,830]}, da:10,
     s:{situs:'Situs inversus',pos:'Dextrocardia',sv:'IVC drained to left-sided RA',pv:'Normal',atr:'Atrial situs inversus',ven:WORK,av:'AV concordance',va:'VA concordance',pa:'Normal PA',ao:'Right-sided arch, severe pre-ductal coarctation of aorta',sh:'Intact atrial septum, large VSD 6 mm (bidirectional flow), small PDA 1.5 mm (right to left flow)'} },
-  { lv:'Basic', dx:'Mirror-image dextrocardia (situs inversus totalis), bilateral SVCs',
+  { lv:'Basic', ord:2, dx:'Mirror-image dextrocardia (situs inversus totalis), bilateral SVCs',
     use:['02','05','08','27','28','31','44','45','10','12','14','18','32','35','38'], still:['27'], av:CONC, ao:'LV', pa:'RV',
     at:{'27':[685,215],'35':[858,705,-1],'32':[1040,704,-2]}, da:-14,
     s:{situs:'Situs inversus',pos:'Dextrocardia',sv:'Bilateral SVC (H-type)',pv:'Normal PV return',atr:'Atrial situs inversus',ven:WORK,av:'AV concordance',va:'VA concordance',pa:'Confluent PA',ao:'Left-sided arch, no COA',sh:'Intact atrial and ventricular septum, no PDA'} },
+  /* ----- เพิ่มภายหลัง (ต่อท้ายเสมอ) ----- */
+  { dx:'Hypoplastic left heart syndrome (mitral atresia, aortic atresia)',
+    use:['01','04','07','27','30','44','45','09','11','13','19','48','32','37','38','50'], av:CONC, ao:'LV', pa:'RV',
+    at:{'37':[962,716,-6]},
+    s:{situs:'Situs solitus',pos:'Levocardia',sv:'Normal',pv:'Normal PV to LA',atr:'Atrial situs solitus',ven:'Hypoplastic LV, intact ventricular septum',av:'AV concordance, mitral atresia',va:'VA concordance',pa:'Confluent PA branches',ao:'Aortic atresia, hypoplastic ascending aorta, left-sided arch',sh:'Large ASD, intact ventricular septum, PDA with right-to-left shunt'} },
+  { lv:'Basic', ord:1, dx:'Normal heart',
+    use:['01','04','07','27','30','44','45','09','11','13','17','32','35','38'], av:CONC, ao:'LV', pa:'RV',
+    at:{'35':[1110,732,-6]},
+    s:{situs:'Situs solitus',pos:'Levocardia',sv:'Normal, single right SVC and IVC to RA',pv:'Normal PV to LA',atr:'Atrial situs solitus',ven:WORK,av:'AV concordance',va:'VA concordance',pa:'Normal PA',ao:'Left-sided arch, no COA',sh:'Intact atrial and ventricular septum, no PDA'} },
 ];
 /* ลำดับที่แสดง: Basic ก่อน แล้ว Advanced */
 const LEVELS = ['Basic', 'Advanced'];
