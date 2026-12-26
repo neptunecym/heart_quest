@@ -492,10 +492,34 @@ function buildQuests() {
 }
 $('random').onclick = () => { const done = store.get('done2') || [], all = QUESTS.map(q => q.id), left = all.filter(i => !done.includes(i)), p = left.length ? left : all; location.hash = 'quest-' + p[Math.floor(Math.random() * p.length)]; };
 
+/* ---------- หน้า Learn: การ์ดเปิดทีละใบ วาดภาพประกอบตอนเปิดครั้งแรก ---------- */
+function figure([cap, use, at = {}, view]) {
+  const L = solution({ use, at }), q = L.flatMap(corners), xs = q.map(a => a[0]), ys = q.map(a => a[1]), pad = 24;
+  const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad;
+  const [x, y, w, h] = view || [x0, y0, Math.max(...xs) - x0 + pad, Math.max(...ys) - y0 + pad];
+  const c = el('canvas'), g = c.getContext('2d'); c.width = 560; c.height = 460;
+  const k = Math.min(c.width / w, c.height / h, view ? 9 : 1.1), ox = (c.width / k - w) / 2 - x, oy = (c.height / k - h) / 2 - y;
+  for (const i of L) drawItem(g, { ...i, x: i.x + ox, y: i.y + oy }, k);
+  c.setAttribute('role', 'img'); c.setAttribute('aria-label', cap);
+  const f = el('figure'); f.append(c, el('figcaption', '', cap)); return f;
+}
+function setupLearn() {
+  const cards = [...document.querySelectorAll('#lessons .card')];
+  for (const d of cards) {
+    const L = LEARN[d.dataset.n]; d.querySelector('summary img').src = PIECES[L.icon].src;
+    d.ontoggle = () => {
+      if (!d.open) return;
+      const box = d.querySelector('.figs'); if (!box.children.length) box.append(...L.figs.map(figure));
+      for (const o of cards) if (o !== d) o.open = false;
+      d.scrollIntoView({ block: 'start' });
+    };
+  }
+}
+
 function route() {
   const h = location.hash.slice(1), q = +(/^quest-(\d+)$/.exec(h) || [])[1], work = h === 'create' || QUESTS.some(x => x.id === q);
   for (const d of document.querySelectorAll('dialog[open]')) d.close();
-  $('home').hidden = work || h === 'quest'; $('quests').hidden = h !== 'quest'; $('work').hidden = !work; $('foot').hidden = work;
+  $('home').hidden = work || h === 'quest' || h === 'learn'; $('learn').hidden = h !== 'learn'; $('quests').hidden = h !== 'quest'; $('work').hidden = !work; $('foot').hidden = work;
   if (h === 'quest') buildQuests();
   if (work) {
     mode = q || 'create'; const d = store.get(key()) || {};
@@ -509,7 +533,7 @@ function route() {
 async function start(d) {
   $('logo').src = ASSETS.logo;
   try { await Promise.all([document.fonts.load(`700 32px Mali`, 'AVก'), document.fonts.load(`400 27px Mali`, 'AVก')]); } catch {}
-  await loadPieces(); kraftBackground(); drawHero(); buildLibrary();
+  await loadPieces(); kraftBackground(); drawHero(); buildLibrary(); setupLearn();
   if (d && d.save) { mode = d.mode; store.set(key(), d.save); if (!location.hash) location.hash = mode === 'create' ? 'create' : 'quest-' + mode; }
   addEventListener('hashchange', route); route();
   const ro = new ResizeObserver(fit); ro.observe($('stage'));

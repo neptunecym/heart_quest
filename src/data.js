@@ -136,3 +136,62 @@ const CASES = [
 ];
 /* ลำดับที่แสดง: Basic ก่อน แล้ว Advanced */
 const LEVELS = ['Basic', 'Advanced'];
+
+/* ภาพประกอบหน้า Learn: การ์ดที่ -> icon = ชิ้นที่โชว์บนหัวการ์ด, figs = [คำบรรยาย, ชิ้นที่ใช้, ตำแหน่งเฉพาะภาพ, กรอบซูม x y กว้าง สูง] */
+const LEARN = {
+  1:{ icon:'01', figs:[
+    ['Situs solitus', ['01','04','07'], {'01':[690,1190],'07':[1040,1250],'04':[1240,1200]}],
+    ['Situs inversus', ['02','05','08'], {'02':[1110,1190],'08':[760,1250],'05':[560,1200]}],
+    ['Right isomerism: midline liver, no spleen', ['03','07'], {'07':[900,1268,0,.85]}],
+    ['Left isomerism: midline liver, multiple spleens', ['03','06','07'], {'07':[900,1268,0,.85],'06':[1300,1215]}]] },
+  2:{ icon:'30', figs:[
+    ['Usual: right SVC and IVC to the RA', ['27','30','09','11']],
+    ['IVC and SVC to a left-sided RA', ['28','31','10','12']],
+    ['Bilateral SVC', ['27','28','30','09','11']],
+    ['Interrupted IVC with azygos continuation, hepatic veins to the RA', ['27','25','29','09','11']]] },
+  3:{ icon:'45', figs:[
+    ['Normal: the left veins enter the LA, the right veins pass behind the RA to reach it', ['44','45','09','11']],
+    ['Supracardiac TAPVR to a left SVC', ['53','27','28','09','11'], {'53':[1412,300]}],
+    ['Infracardiac TAPVR to the IVC', ['52','30','09','11'], {'52':[768,900]}]] },
+  4:{ icon:'09', figs:[
+    ['Atrial situs solitus', ['09','11']],
+    ['Atrial situs inversus', ['12','10']],
+    ['Right atrial isomerism', ['09','10']],
+    ['Left atrial isomerism', ['12','11']],
+    ['Large ASD', ['09','11','48']],
+    ['Small ASD or PFO', ['09','11','49']]] },
+  5:{ icon:'13', figs:[
+    ['Morphologic RV: coarse trabeculations, moderator band', ['13']],
+    ['Morphologic LV: smooth septal surface', ['17']],
+    ['VSD', ['13','17','46']],
+    ['Hypoplastic LV, dominant RV', ['13','19']]] },
+  6:{ icon:'23', figs:[
+    ['AV concordance', ['09','11','13','17']],
+    ['AV discordance', ['09','11','18','14']],
+    ['DILV', ['09','11','21']],
+    ['Absent right AV connection (tricuspid atresia)', ['09','11','15','17']],
+    ['Absent left AV connection (mitral atresia), hypoplastic LV', ['09','11','13','19']],
+    ['Balanced AVCD', ['09','11','23']],
+    ['Unbalanced AVCD, RV dominant', ['09','11','24']]] },
+  7:{ icon:'35', figs:[
+    ['VA concordance', ['09','11','13','17','32','35','38'], {'35':[1070,716,-6]}],
+    ['VA discordance', ['09','11','13','17','32','35','38'], {'35':[738,697,-2],'32':[1000,706,2]}],
+    ['DORV with VSD', ['09','11','13','17','46','32','35','38'], {'35':[715,697,-2],'32':[812,706,1]}]] },
+  8:{ icon:'32', figs:[
+    ['Normal MPA, confluent branches', ['32']],
+    ['Pulmonary stenosis', ['33']],
+    ['Pulmonary atresia, confluent branches', ['34']],
+    ['PDA supplying the branch PAs', ['34','35','38','51'], {'34':[890,322]}],
+    ['MAPCAs from the descending aorta', ['35','40']]] },
+  9:{ icon:'36', figs:[
+    ['Left aortic arch', ['35','38']],
+    ['Right aortic arch', ['36','41']],
+    ['Hypoplastic ascending aorta', ['37','38']],
+    ['Coarctation of the aorta (close-up)', ['35','39'], {}, [850,20,400,329]],
+    ['MAPCAs', ['35','40']]] },
+  10:{ icon:'46', figs:[
+    ['ASD', ['09','11','13','17','48']],
+    ['Small ASD or PFO', ['09','11','13','17','49']],
+    ['VSD', ['09','11','13','17','46']],
+    ['PDA', ['32','35','38','51'], {'32':[795,752,6]}]] },
+};

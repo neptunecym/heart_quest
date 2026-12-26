@@ -27,6 +27,6 @@ foreach ($w in 400, 700) { foreach ($s in 'thai', 'latin') {
 } }
 $app = Read-Src 'app.js'
 if ($TestJs) { $app = $app.Replace('/*TEST*/', [IO.File]::ReadAllText($TestJs, $u)) }
-$html = (Read-Src 'template.html').Replace('/*FONTS*/', $fonts).Replace('/*CSS*/', (Read-Src 'style.css')).Replace('/*ASSETS*/', "const ASSETS={`n" + ($a -join ",`n") + "`n};").Replace('/*DATA*/', (Read-Src 'data.js')).Replace('/*APP*/', $app)
+$html = (Read-Src 'template.html').Replace('/*FONTS*/', $fonts).Replace('/*CSS*/', (Read-Src 'style.css')).Replace('/*LEARN*/', (Read-Src 'learn.html')).Replace('/*ASSETS*/', "const ASSETS={`n" + ($a -join ",`n") + "`n};").Replace('/*DATA*/', (Read-Src 'data.js')).Replace('/*APP*/', $app)
 [IO.File]::WriteAllText($Out, $html, $u)
 "$Out  $([math]::Round((Get-Item $Out).Length/1KB)) KB"

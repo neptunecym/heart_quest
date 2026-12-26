@@ -1,4 +1,4 @@
-:root{color-scheme:light;--kraft:#d8bb8d;--kraft2:#c7a572;--paper:#fbf4e4;--ink:#33241a;--red:#7d2a1e;--navy:#2f3f6e;--blue:#bfe0ec;--yellow:#f6bd45;--sh:0 2px 3px rgba(62,36,14,.35),0 6px 14px rgba(62,36,14,.18)}
+:root{color-scheme:light;--kraft:#d8bb8d;--kraft2:#c7a572;--paper:#fbf4e4;--ink:#33241a;--red:#7d2a1e;--navy:#2f3f6e;--blue:#bfe0ec;--yellow:#f6bd45;--pink:#f5aca2;--sh:0 2px 3px rgba(62,36,14,.35),0 6px 14px rgba(62,36,14,.18)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--kraft);color:var(--ink);font:16px/1.5 Mali,"Comic Sans MS",Thonburi,Tahoma,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
@@ -12,6 +12,7 @@ button,input{font:inherit;color:inherit}
 .bar{display:flex;align-items:center;gap:14px;padding:8px 16px}
 .bar h1{flex:0 1 auto;margin-right:auto;padding:7px 20px 8px;background:var(--yellow);color:#4a1c10;box-shadow:var(--sh);transform:rotate(-1deg);font-size:22px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar h1.blue{background:var(--blue);color:var(--navy)}
+.bar h1.pink{background:var(--pink)}
 
 /* หน้าแรก */
 .hero{width:100%;max-width:1320px;margin:auto;padding:24px clamp(16px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(16px,3vw,48px)}
@@ -27,6 +28,9 @@ button,input{font:inherit;color:inherit}
 .slip::before{top:-12px;left:calc(50% - 37px);transform:rotate(-3deg)}
 .slip.blue{background:var(--blue)}.slip.yellow{background:var(--yellow);color:#4a1c10}
 .slip b{display:block;font-size:clamp(21px,2.1vw,27px);line-height:1.2;margin-bottom:8px}
+.slip.pink{background:var(--pink);color:#4a1c10;grid-column:1/-1;padding:20px 20px 16px;transform:rotate(-.5deg)}
+.slip.pink:hover{transform:translateY(-4px)}
+.slip.blue{transform:rotate(-1.2deg)}.slip.blue:hover{transform:translateY(-4px)}
 #heroArt{width:100%;cursor:pointer;aspect-ratio:1/1.14}
 #home{position:relative}
 #about{position:absolute;top:14px;right:clamp(16px,2.5vw,32px);z-index:1;font-size:15px;padding:4px 14px;transform:rotate(1.2deg)}
@@ -39,7 +43,7 @@ button,input{font:inherit;color:inherit}
 
 /* footer: หน้าแรกและหน้ารายการโจทย์ */
 body{display:flex;flex-direction:column}
-#home,#quests{flex:1 0 auto;display:flex;flex-direction:column}
+#home,#quests,#learn{flex:1 0 auto;display:flex;flex-direction:column}
 #quests #questList{width:100%;margin:0 auto}
 #work{flex:none}
 #foot{flex:none;background:rgba(255,255,255,.4);color:var(--ink);text-align:center;font-size:13px;line-height:1.5;padding:12px 16px 14px}
@@ -52,6 +56,28 @@ body{display:flex;flex-direction:column}
 .case{display:grid;place-items:center;min-height:110px;background:var(--paper);box-shadow:var(--sh);text-decoration:none;color:var(--red);font-size:24px;font-weight:700}
 .case:nth-child(odd){transform:rotate(-1.2deg)}.case:nth-child(even){transform:rotate(1deg)}
 .case:hover{background:#fffdf6;transform:translateY(-3px)}
+
+/* หน้า Learn */
+#lessons{width:100%;max-width:960px;margin:0 auto;padding:12px 16px 48px}
+#lessons>p{margin-top:10px;max-width:46em}#lessons>h2{font-size:24px;margin-top:22px}
+.card{background:var(--paper);box-shadow:var(--sh);margin-top:14px;scroll-margin-top:10px}
+.card summary{display:flex;align-items:center;gap:14px;min-height:68px;padding:8px 18px 8px 14px;cursor:pointer;list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card summary:hover{background:#fffdf6}
+.card .num{flex:none;display:grid;place-items:center;width:42px;height:42px;background:var(--yellow);color:#4a1c10;font-size:21px;font-weight:700;transform:rotate(-4deg)}
+.card h3{flex:1;font-size:19px;line-height:1.25;color:var(--red)}
+.card summary img{flex:none;width:60px;height:50px;object-fit:contain;filter:drop-shadow(1px 2px 1px rgba(62,36,14,.4))}
+.card summary::after{content:"";flex:none;width:10px;height:10px;border:solid var(--navy);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.card[open] summary::after{transform:translateY(3px) rotate(225deg)}
+.card .body{padding:4px clamp(16px,3.5vw,32px) 26px;border-top:2px solid #c9dce6}
+.card .body p{margin-top:12px;max-width:46em}
+.card ul,.card ol{margin:10px 0 0;padding-left:22px;max-width:46em}.card li{margin-top:6px}.card li::marker{color:var(--red)}
+.card .body b{color:var(--navy)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,46%),1fr));gap:14px;margin-top:16px}
+.figs figure{margin:0;padding:8px 8px 10px;background:#f3e4c6}
+.figs canvas{display:block;width:100%;max-width:300px;margin:auto}
+.figs figcaption{text-align:center;font-size:14px;line-height:1.35;font-weight:700;color:var(--navy);margin-top:4px}
+#lessons .about{margin-top:44px}#lessons .lede{margin-top:20px;padding-bottom:28px;text-align:center;text-wrap:balance}#lessons .lede p{margin-top:0}#lessons .lede p+p{margin-top:14px}#lessons .lede b{color:var(--red)}#lessons .about h2{font-size:24px}
 
 /* โต๊ะทำงาน */
 #work{height:100vh;height:100dvh;display:flex;flex-direction:column}
