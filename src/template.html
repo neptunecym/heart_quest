@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iHeartQuest</title>
+<meta name="claude:search" content="iHeartQuest is a papercraft heart-building simulator for learning the segmental approach to congenital heart disease. People pick paper cut-out pieces (situs, veins, atria, ventricles, great arteries, shunts) from a library, move, resize, rotate and layer them on a tray, then save a picture. It has a free-build mode and a quest mode with cases to assemble and check. Kraft paper look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*FONTS*/
+/*CSS*/
+</style>
+</head>
+<body>
+
+<main id="home" class="view">
+  <div class="hero">
+    <div class="intro">
+      <h1 class="logo"><span class="i" aria-hidden="true">i</span><img id="logo" alt="iHeartQuest: Build &amp; Diagnose!"></h1>
+      <p class="lead">Build complex congenital hearts piece by piece, using segmental analysis.</p>
+      <div class="modes">
+        <a class="slip blue" href="#create"><b>Create my own heart</b><span>Start with an empty tray, pick your pieces and note each segment.</span></a>
+        <a class="slip yellow" href="#quest"><b>Do the Quest</b><span>Read the case segment by segment, build it, then check your answer.</span></a>
+      </div>
+    </div>
+    <canvas id="heroArt" role="img" aria-label="An assembled paper heart"></canvas>
+  </div>
+</main>
+
+<main id="quests" class="view" hidden>
+  <header class="bar"><a class="btn" href="#home">Home</a><h1>Do the Quest</h1><button class="btn red" id="random">Random quest</button></header>
+  <div id="questList"></div>
+</main>
+
+<main id="work" class="view" hidden>
+  <header class="bar">
+    <a class="btn" id="back" href="#home">Back</a>
+    <h1 id="workTitle"></h1>
+    <button class="btn red" id="save">Save image</button>
+  </header>
+  <div class="bench">
+    <div class="tools" id="tools" role="toolbar" aria-label="Piece tools"></div>
+    <div class="stage" id="stage"><div class="sheet" id="sheet"><canvas id="cv" tabindex="0" aria-label="Heart building tray. Arrow keys move the selected piece, Delete removes it"></canvas><p id="empty">Tap a piece in the library, or drag it onto this tray</p></div></div>
+    <aside class="lib" id="lib" aria-label="Piece library"></aside>
+    <section class="notes" id="notes">
+      <div class="nhead"><h2 id="notesTitle"></h2><span id="score" role="status"></span><span class="sp"></span><span id="qbtns"><button class="btn" id="answer">Show answer</button><button class="btn red" id="check">Check</button></span><button class="btn" id="fold" aria-expanded="true">Hide</button></div>
+      <div id="fields"></div>
+    </section>
+  </div>
+</main>
+
+<footer id="foot">
+  <p>Created by</p>
+  <p><b>Chayamon Suwansumrit, M.D.</b></p>
+  <p>Pediatric Interventional Cardiologist</p>
+  <p>Founder of Ped in a Page</p>
+  <p>Department of Pediatrics, Faculty of Medicine</p>
+  <p>Naresuan University, Thailand</p>
+</footer>
+
+<dialog id="saveDlg"><h2>Save as image</h2>
+  <img id="savePic" alt="Preview of the image to save">
+  <label class="ck"><input type="checkbox" id="withNotes" checked> Include segment details below the picture</label>
+  <p id="saveMsg" role="status"></p>
+  <div class="row"><button class="btn" data-close>Close</button><button class="btn red" id="saveGo">Save PNG</button></div></dialog>
+<dialog id="ansDlg"><h2 id="ansTitle"></h2><p id="ansDx"></p><canvas id="ansCv" role="img" aria-label="Answer picture"></canvas>
+  <p class="small">This is one example layout. Your pieces do not have to match it exactly.</p>
+  <div class="row"><button class="btn" data-close>Close</button><a class="btn red" id="next">Next quest</a></div></dialog>
+<dialog id="clearDlg"><h2>Clear the tray?</h2><p>This removes every piece from the tray. You can bring them back with Undo.</p>
+  <div class="row"><button class="btn" data-close>Cancel</button><button class="btn red" id="clearGo">Clear tray</button></div></dialog>
+
+<script>/*ASSETS*/</script>
+<script>/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
